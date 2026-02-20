@@ -1,0 +1,63 @@
+---
+title: "Demo Publication 3" 
+subtitle: "First Contact With Quarto Slides"
+author: "Winnie Quach"
+format: 
+    revealjs:
+        code-fold: true
+        embed-resources: true
+---
+
+# Images {background-gradient="radial-gradient(#CBD1F7, #BAE6BA)"}
+
+![Picture of some dogs](Image_dog/IMG_4054.jpg)
+
+
+# Two truths one lie {background-gradient="radial-gradient(#FFBBA6, #D5C2FF)"}
+:::{.incremental}
+- I am financially stable 
+- I accidentally joined the ROTC  
+- I have 2 cats 
+::: 
+
+# Code Chunks  {background-gradient="radial-gradient(#F5BAD1, #F5EDB3)"}
+
+```{r}
+#| echo: true 
+#| code-fold: true 
+
+b <- 45
+c <- 32 
+d <- 12
+sum <- b + c
+sum
+minus <- c - d
+minus
+
+```
+The sum of `b` and `c` is `r b + c` 
+
+# Bears vs. Cardinals {background-gradient="radial-gradient(#9C9EFF, #FF8787)"}
+
+```{r}
+#| echo: true
+#| code-fold: true 
+
+college_mascot <- function (mascot) {
+    if (mascot == "Bear") {
+        return ("UC Berkeley")
+    } else if (mascot == "Tree") {
+        return ("Stanford")
+    } else {
+        return ("Other")
+    }
+}
+
+```
+
+
+
+
+
+
+

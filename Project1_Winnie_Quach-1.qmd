@@ -1,0 +1,235 @@
+---
+title: "Project 1: Vectors"
+author: Winnie Quach 
+format: html
+---
+1. Dogs Data
+
+1.1 Image of Cute Dogs 
+![Some adorable friends](Image_dog/IMG_4054.jpg)
+
+
+```{r}
+breed <- c("Beagle", "Bulldog", "Collie", "German Sheperd", "Golden Retriever", "Greyhound", "Labrador Retriever", "Pomeranian", "Pug", "Shiba Inu")
+breed
+avg_life <- c(12L, 9L, 13L, 9L, 11L, 12L, 11L, 14L, 14L, 15L)
+avg_life
+energy_vector <- c("high", "medium", "medium", "medium", "very high", "high", "very high", "medium", "medium", "medium")
+energy <- factor(energy_vector)
+energy
+trainability <- c(0.6, 0.6, 0.8, 1, 1, NA, 1, 0.6, 0.6, 0.4)
+trainability
+friendly <- c(TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, FALSE)
+friendly
+
+```
+
+1.3 Subscripting
+
+a) What is the breed with the longest average life expectancy diameter? 
+
+```{r}
+breed[which.max(avg_life)]
+```
+
+b) How many breeds don't tend to be very friendly? 
+
+```{r}
+not_friendly <- sum(!friendly, na.rm = TRUE)
+print(not_friendly)
+```
+
+c) What is the median trainability value of those breeds that are friendly? 
+
+```{r}
+median(trainability[friendly], na.rm = TRUE)
+```
+
+d) How many breeds have average life expectancy values smaller than the median average life expectancy? 
+
+```{r}
+median_avg_life <- median(avg_life) 
+sum(median_avg_life > avg_life)
+```
+
+e) How many breeds have medium energy level and tend to be very friendly? 
+
+```{r}
+sum(energy == "medium" & friendly)
+```
+
+f) What breeds have medium energy level and tend to be very friendly? 
+
+```{r}
+breed[(energy == "medium" & friendly)]
+```
+
+g) What is the minimum trainability value for those breeds with an average lifetime of 13 years or more? 
+
+```{r}
+min(trainability[avg_life >= 13], na.rm = TRUE)
+```
+
+2 Vectorized functions 
+
+For each function or operator listed below, state whether then function/operator is vectorized and provide a code example to support your claim. 
+
+1. length(): no this is not vectorized because it returns a single number and doesn't apply to all elements in the vector. 
+```{r}
+length(trainability) 
+```
+
+2. *: yes this is vectorized because it performs element-wise multiplication on the entire vector. 
+```{r}
+vector1 <- c(1, 2, 3)
+vector2 <- c(4, 5, 6)
+vector1 * vector2
+```
+
+3. log(): yes this is vectorized because it applies to each element separately in the vector. 
+```{r}
+log(vector1)
+```
+
+4. max(): no this is not vectorized because there's no application to all the elements and only returns a single value (the maximum value). 
+```{r}
+max(vector2)
+```
+
+5. trunc(): yes this is vectorized because it truncates each element in the vector. 
+```{r}
+trunc(trainability)
+```
+
+3 Loan Amortization Payment Formula 
+
+Consider the following formula for computing the periodic element (PMT) of a loan amortization: 
+
+ PMT = P * ((r/k) * (1 + r/k)^(n*k)) / ((1 + r/k)^(n*k) - 1)
+
+• P = principal (lent amount)
+• PMT = periodic payment (typically monthly)
+• 𝑟 = interest rate
+• 𝑛 = number of years
+• 𝑘 = number of periodic payment (typically 12: monthly)
+
+What it is: when 𝑘 = 12, this formula gives you the monthly payment of a loan amortization.
+
+How to use it: calculate the fixed periodic—usually monthly—payment of a loan.
+
+Best for: Amortization is used in personal loan, home loan (mortgage), auto loan, student
+loan repayment schedule preparation.
+
+3.1 Computing Payment 
+
+Suppose that one of your friends recently graduated from a College in California with $45,000 in student loan debt, at an interest rate of 5.25%. What would be the monthly payment if your friend wants to pay-off their student loan in 20 years?
+
+Principal P = 45,000
+Interest rate r = 5.25%
+Years n = 20
+Payments per year k = 12 (monthly)
+
+```{r}
+P <- 45000
+r <- 0.0525
+n <- 20
+k <- 12
+
+
+#PMT Formula 
+PMT <- P * ((r/k) * (1 + r/k)^(n*k)) / ((1 + r/k)^(n*k) - 1)
+PMT
+
+```
+
+3.2 Computing Years 
+
+Your friend has various monthly payments to make such as rent, car loan, cell-phone, internet, streaming services, etc. With so many things to pay for, your friend is thinking of making monthly payments of $220 to pay for their student loan. How many years would it take your friend to be student-loan debt free if they plan to make monthly payments of $220? Hint: use a trial-and-error process for various values of 𝑛 to find the answer.
+
+```{r}
+P <- 45000
+PMT_monthly <- 220
+k <- 12
+r <- 0.0525
+
+PMT <- function(n) {
+    P * ((r/k) * (1 + r/k)^(n*k)) / ((1 + r/k)^(n*k) - 1)
+}
+PMT(10)
+PMT(30)
+PMT(45)
+PMT(40)
+PMT(42)
+PMT(43)
+
+```
+
+4 Future Value of Ordinary Annuity 
+
+Mrs. Savingswood wants to save money for the college education of her 3 year-old daughter. She plans to deposit $100 at the end of each month, for the next 15 years, into a mutual fund that gives—on average—a 10% annual rate of return. How much money will Mrs. Savingswood have at the end of 15 years? We can answer this question with the Future Value of an Ordinary Annuity formula:
+
+FV ordinary annuity -> FV = PMT x ((1+r/k)^(n*k) -1)/(r/k)
+
+where:
+• FV = future value (amount accumulated)
+• PMT = periodic contribution made at the end of each period
+• 𝑟 = annual interest rate (i.e. annual rate of return)
+• 𝑛 = number of years
+• 𝑘 = number of compounding periods per year; e.g. yearly (𝑘 = 1), twice yearly
+(𝑘 = 2), quarterly (𝑘 = 4) and monthly (𝑘 = 12).
+Notice that if 𝑟 = 0 then:
+FV = PMT × 𝑛𝑘
+
+4.1 Function annuity()
+
+- Write a function annuity(), that allows you to compute the future value of an ordinary annuity
+- Make sure your function works with r = 0 
+- Give descriptive names to the arguments of the function
+- Likewise, give default values to the arguments. 
+- Don't forget to include comments to document the arguments of the function 
+
+```{r}
+payments <- 100
+years <- 15
+periods_per_year <- 12
+
+# payments: amount added at the end of each month 
+# years: number of years 
+# periods_per_year: how many pay periods annually  
+# interest_rate: rate of interest applied annually
+
+annuity <- function(interest_rate) {
+if (interest_rate == 0) {
+    result <- payments * (years * periods_per_year) # Returns amount at the end of 15 years with 0 interest. 
+} else {
+    result <- payments * ((1 + interest_rate/periods_per_year)^ (years * periods_per_year) - 1)/(interest_rate/periods_per_year) # Returns amount at the end of 15 years with interest of more than 0% annually 
+} 
+return(result)
+}
+annuity(0) 
+
+
+```
+
+4.2 Using annuity()
+
+How much money will Mrs. Savingswood have at the end of 15 years? 
+
+```{r}
+payments <- 100
+years <- 15
+periods_per_year <- 12 
+
+
+annuity <- function(interest_rate) {
+if (interest_rate == 0) {
+    result <- payments * (years * periods_per_year) # Returns amount at the end of 15 years with 0 interest. 
+} else {
+    result <- payments * ((1 + interest_rate/periods_per_year)^ (years * periods_per_year) - 1)/(interest_rate/periods_per_year) # Returns amount at the end of 15 years with interest of more than 0% annually 
+} 
+return(result)
+}
+
+annuity(0.10) 
+
+```

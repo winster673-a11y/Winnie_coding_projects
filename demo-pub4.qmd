@@ -1,0 +1,98 @@
+---
+title: "Electric Vehicle (EV) adoption in California" 
+subtitle: "A Quick Overview"
+author: "Winnie Quach"
+format: 
+    revealjs:
+        embed-resources: true
+        transition: slide
+        background-transition: fade
+---
+
+```{r}
+library(dplyr)
+ev_sales <- read.csv("/Users/winniequach/Desktop/Stat133/labs/lab5/data/ev-sales-cleaned.csv")
+```
+
+# Why is this important?  {background-gradient="radial-gradient(#B2D3F7, #FCC7D6)"}
+:::{.incremental}
+- Helps gauge the progress of lower greenhouse gas emissions 
+- Improved public health 
+- Good idea about fuel/maintenance costs 
+- Assist policymakers implement incentives for sustainability and energy-secure infrastructure
+- ![](Images/CEC.png)
+::: 
+
+
+
+# County With Highest number of EV {background-gradient="radial-gradient(#F5BAD1, #F5EDB3)"}
+
+```{r}
+#| echo: true 
+#| code-fold: false 
+
+maximum_electric_county <- ev_sales |>
+  group_by(county) |>
+  summarise(total_sales = sum(sales)) |>
+  arrange(desc(total_sales)) |>
+  slice_head(n = 1)
+
+maximum_electric_county
+```
+
+
+# County With Lowest Number of EV {background-gradient="radial-gradient(#CBD1F7, #BAE6BA)"}
+
+```{r}
+#| echo: true 
+#| code-fold: false 
+
+minimum_electric_county <- ev_sales |> 
+  group_by(county) |> 
+  summarise(total_sales = sum(sales)) |> 
+  arrange(total_sales)  |>
+  slice_head(n = 1)
+
+minimum_electric_county
+```
+
+
+# Most popular model EV {background-gradient="radial-gradient(#9C9EFF, #FF8787)"}
+
+```{r}
+#| echo: true 
+#| code-fold: false 
+
+most_popular_model <- ev_sales |> 
+  group_by(model) |> 
+  summarise(total_sales = sum(sales)) |>
+  arrange(desc(total_sales))  |>
+  slice_head(n = 1) 
+
+most_popular_model 
+
+```
+
+# Least popular model EV {background-gradient="radial-gradient(#FFBBA6, #D5C2FF)"}
+
+```{r}
+#| echo: true 
+#| code-fold: false 
+
+most_popular_model <- ev_sales |> 
+  group_by(model) |> 
+  summarise(total_sales = sum(sales)) |>
+  arrange(total_sales)  |>
+  slice_head(n = 1) 
+
+most_popular_model 
+```
+
+
+# Conclusions {background-color="#A7CCB0"}
+:::{.incremental}
+- The county with the highest number of EV is Los Angeles with 124751 registered EV's.
+- The county with the lowest number of EV is Modoc with only 3 registered EV's. 
+- The most popular model of EV's is the Tesla Model Y with 131898 vehicles in total sales. 
+- The least popular model of EV's is the GS-6 with only 4 vehicles in total sales. 
+::: 
